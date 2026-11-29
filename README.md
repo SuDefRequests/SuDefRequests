@@ -1,4 +1,4 @@
-### Hi
+### Hi, I'm Suraj
 
 Second year Computer Science student focused on systems Backend Enginnering, networking, Linux and OSS.
 
