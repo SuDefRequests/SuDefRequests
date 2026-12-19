@@ -4,12 +4,19 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&center=true&vCenter=true&width=600&lines=Computer+Engineering+student;Systems+%26+backend+engineering;Networking+%26+Linux;Open-source+contributor" alt="typing" />
 </p>
 
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=SuDefRequests&label=profile+views&color=0e75b6&style=flat" alt="profile views" />
+  <a href="https://github.com/SuDefRequests?tab=followers"><img src="https://img.shields.io/github/followers/SuDefRequests?label=followers&style=flat" alt="followers" /></a>
+  <img src="https://img.shields.io/github/last-commit/SuDefRequests/SuDefRequests?label=last%20commit&style=flat" alt="last commit" />
+</p>
+
 Second-year Computer Engineering student focused on systems, backend engineering, networking, Linux, and OSS.
 
 #### Open Source
 
 Highlights:
 
+- **KDE KWin** — [Plasma/KWin !10564](https://invent.kde.org/plasma/kwin/-/merge_requests/10564) *merged*: guard against a null desktop heap in `selectNext` (overview effect).
 - **nginx** — Reviewed an upstream QUIC fix and opened two PRs (a QUIC cleanup and an HTTP/2 & HTTP/3 `error_page` 413 bugfix), currently under review.
 - **Claude-BugHunter** — Shipped OpenCode V2 MCP schema support, direct `--burp-url` HTTP endpoint wiring, and legacy V1 config migration cleanup.
 - **Wireless-Device-Battery-Monitor** — Added Linux support with a `hidraw` backend and multiple vendor drivers, including a Zebronics mouse reverse-engineered from USB captures.
@@ -67,6 +74,10 @@ Highlights:
 <p align="center">
   <img height="200" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
   <img height="200" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=SuDefRequests&theme=transparent&hide_border=true" alt="streak" />
 </p>
 
 <picture>
