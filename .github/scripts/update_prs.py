@@ -62,24 +62,38 @@ for repo in repos:
             owner_types[owner] = "User"
 
 state_order = {"MERGED": 0, "OPEN": 1, "CLOSED": 2}
-state_label = {"MERGED": "🟣 merged", "OPEN": "🟢 open", "CLOSED": "🔴 closed"}
+state_label = {"MERGED": "🟣 merged", "OPEN": "🟢 open"}
 rows = []
+closed = []
 for repo in sorted(repos, key=lambda r: (-len(repos[r]), r.lower())):
     owner = repo.split("/")[0]
     icon = ""
     if owner_types.get(owner) == "Organization":  # official org logo, not a personal avatar
         icon = f'<img src="https://github.com/{owner}.png?size=64" width="20" height="20" alt="" /> '
     project = f"{icon}**[{repo}](https://github.com/{repo})**"
-    for i, (state, number, title, html_url) in enumerate(sorted(repos[repo], key=lambda x: (state_order[x[0]], -x[1]))):
-        rows.append(f"| {project if i == 0 else ''} | [#{number}]({html_url}) {title} | {state_label[state]} |")
+    first = True
+    for state, number, title, html_url in sorted(repos[repo], key=lambda x: (state_order[x[0]], -x[1])):
+        if state == "CLOSED":
+            closed.append(f"- [{repo}#{number}]({html_url}) {title}")
+            continue
+        rows.append(f"| {project if first else ''} | [#{number}]({html_url}) {title} | {state_label[state]} |")
+        first = False
 
 total = sum(len(v) for v in repos.values())
+closed_block = ""
+if closed:
+    closed_block = (
+        f"\n\n<details>\n<summary>Closed ({len(closed)})</summary>\n\n"
+        + "\n".join(closed)
+        + "\n\n</details>\n"
+    )
 summary = (
     f"{total} pull requests across {len(repos)} repositories · "
     f"{counts['MERGED']} merged · {counts['OPEN']} open · {counts['CLOSED']} closed\n\n"
     "| Project | Pull request | State |\n| :-- | :-- | :-- |\n"
     + "\n".join(rows)
-    + f"\n\n[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n"
+    + closed_block
+    + f"\n[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n"
 )
 
 with open(README, encoding="utf-8") as f:
