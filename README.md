@@ -6,23 +6,23 @@
 
 Second-year Computer Engineering student focused on systems, backend engineering, networking, Linux, and OSS.
 
-#### Open-Source Contributions
+#### Open Source
+
+Highlights:
 
 - **nginx** — Reviewed an upstream QUIC fix and opened two PRs (a QUIC cleanup and an HTTP/2 & HTTP/3 `error_page` 413 bugfix), currently under review.
-- **Claude-BugHunter** — Shipped OpenCode V2 MCP schema support, direct `--burp-url` HTTP endpoint wiring, and legacy V1 config migration cleanup (`#204`, `#357`).
-- **Wireless-Device-Battery-Monitor** — Added Linux support with a `hidraw` backend and multiple vendor drivers, including a Zebronics mouse reverse-engineered from USB captures (two merged PRs).
-- **PreMiD** — Contributed TypeScript presence integrations.
-- **Yoink** — Fixed media thumbnail handling and rendering issues.
+- **Claude-BugHunter** — Shipped OpenCode V2 MCP schema support, direct `--burp-url` HTTP endpoint wiring, and legacy V1 config migration cleanup.
+- **Wireless-Device-Battery-Monitor** — Added Linux support with a `hidraw` backend and multiple vendor drivers, including a Zebronics mouse reverse-engineered from USB captures.
+- **PreMiD** / **Yoink** — TypeScript presence integrations, and media thumbnail handling fixes.
 
-#### Pull Requests
-
+<!-- PRS:START -->
 <details>
 <summary>21 pull requests · 7 merged · 10 open · 4 closed</summary>
 
 **Merged** (7)
 
 - [Kunal1819/ric-backend#1](https://github.com/Kunal1819/ric-backend/pull/1) fix: sih duplicate checks, added new routes and many more
-- [Kunal1819/ric-backend#2](https://github.com/Kunal1819/ric-backend/pull/2) implemented aavishkar registration routes and dual supabase setup
+- [Kunal1819/ric-backend#2](https://github.com/Kunal1819/ric-backend/pull/2) implemented  aavishkar registration routes and dual supabase setup
 - [SuDefRequests/PulseNet.AI#1](https://github.com/SuDefRequests/PulseNet.AI/pull/1) Improve monitor thread safety and make traffic generator configurable
 - [SuDefRequests/qnx_hack#1](https://github.com/SuDefRequests/qnx_hack/pull/1) feat(studio): AION Studio front-end with the light design system
 - [SuDefRequests/qnx_hack#3](https://github.com/SuDefRequests/qnx_hack/pull/3) Feat/studio dev
@@ -40,7 +40,7 @@ Second-year Computer Engineering student focused on systems, backend engineering
 - [nginx/nginx#2034](https://github.com/nginx/nginx/pull/2034) QUIC: avoid redundant 0-RTT key discard.
 - [nginx/nginx#2055](https://github.com/nginx/nginx/pull/2055) HTTP: allow custom error_page for 413 over HTTP/2 and HTTP/3.
 - [nginx/nginx#2127](https://github.com/nginx/nginx/pull/2127) HTTP: fixed stalled response with sendfile in threads and a subrequest.
-- [pablostanley/yoinks#45](https://github.com/pablostanley/yoinks/pull/45) fix: embed thumbnail cover art and metadata into downloaded audio files (audio only · mp3)
+- [pablostanley/yoinks#45](https://github.com/pablostanley/yoinks/pull/45) fix: embed thumbnail cover art and metadata into downloaded audio files (audio only · mp3).
 
 **Closed** (4)
 
@@ -52,10 +52,11 @@ Second-year Computer Engineering student focused on systems, backend engineering
 </details>
 
 [See all on GitHub](https://github.com/search?q=author%3ASuDefRequests+type%3Apr&type=pullrequests)
+<!-- PRS:END -->
 
 #### Stack
 
-<p>
+<p align="center">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=c,cpp,python,ts,js,java,bash,postgres,fastapi,react,linux,git&theme=dark" alt="stack" />
   </a>
@@ -63,9 +64,9 @@ Second-year Computer Engineering student focused on systems, backend engineering
 
 #### Stats
 
-<p>
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
+<p align="center">
+  <img height="200" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
+  <img height="200" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
 </p>
 
 <picture>
