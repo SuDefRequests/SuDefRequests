@@ -17,48 +17,68 @@ README = os.environ.get("README_PATH", "README.md")
 START = "<!-- PRS:START -->"
 END = "<!-- PRS:END -->"
 
+# Repositories left out of the list on purpose.
+EXCLUDE = {"Kunal1819/ric-backend"}
+
 if not TOKEN:
     print("GITHUB_TOKEN is not set - skipping (add a PROFILE_TOKEN secret to enable).")
     raise SystemExit(0)
 
+
+def api(path):
+    req = urllib.request.Request(
+        f"https://api.github.com{path}",
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": f"{USER}-profile-readme",
+        },
+    )
+    with urllib.request.urlopen(req) as res:
+        return json.load(res)
+
+
 query = urllib.parse.quote(f"author:{USER} type:pr")
-url = f"https://api.github.com/search/issues?q={query}&per_page=100"
-req = urllib.request.Request(
-    url,
-    headers={
-        "Authorization": f"Bearer {TOKEN}",
-        "Accept": "application/vnd.github+json",
-        "User-Agent": f"{USER}-profile-readme",
-    },
-)
-with urllib.request.urlopen(req) as res:
-    items = json.load(res)["items"]
+items = api(f"/search/issues?q={query}&per_page=100")["items"]
 
 repos = {}
 counts = {"MERGED": 0, "OPEN": 0, "CLOSED": 0}
 for item in items:
+    repo = item["repository_url"].split("/repos/")[-1]
+    if repo in EXCLUDE:
+        continue
     merged = (item.get("pull_request") or {}).get("merged_at")
     state = "MERGED" if merged else item["state"].upper()
     counts[state] += 1
-    repo = item["repository_url"].split("/repos/")[-1]
     repos.setdefault(repo, []).append((state, item["number"], item["title"].strip(), item["html_url"]))
+
+owner_types = {}
+for repo in repos:
+    owner = repo.split("/")[0]
+    if owner not in owner_types:
+        try:
+            owner_types[owner] = api(f"/users/{owner}").get("type", "User")
+        except Exception:
+            owner_types[owner] = "User"
 
 state_order = {"MERGED": 0, "OPEN": 1, "CLOSED": 2}
 lines = []
 for repo in sorted(repos, key=lambda r: (-len(repos[r]), r.lower())):
     rows = sorted(repos[repo], key=lambda x: (state_order[x[0]], -x[1]))
     owner = repo.split("/")[0]
-    icon = f'<img src="https://github.com/{owner}.png?size=32" width="18" height="18" alt="" />'
-    lines.append(f"\n**{icon} [{repo}](https://github.com/{repo})** · {len(rows)}\n")
+    icon = ""
+    if owner_types.get(owner) == "Organization":  # official org logo, not a personal avatar
+        icon = f'<img src="https://github.com/{owner}.png?size=64" width="24" height="24" alt="" /> '
+    lines.append(f"\n**{icon}[{repo}](https://github.com/{repo})** · {len(rows)}\n")
     for state, number, title, html_url in rows:
         lines.append(f"- [#{number}]({html_url}) {title} · _{state.lower()}_")
 
-total = len(items)
+total = sum(len(v) for v in repos.values())
 summary = (
-    f"<details>\n<summary>{total} pull requests across {len(repos)} repositories · "
-    f"{counts['MERGED']} merged · {counts['OPEN']} open · {counts['CLOSED']} closed</summary>\n"
+    f"{total} pull requests across {len(repos)} repositories · "
+    f"{counts['MERGED']} merged · {counts['OPEN']} open · {counts['CLOSED']} closed\n"
     + "\n".join(lines)
-    + f"\n\n</details>\n\n[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n"
+    + f"\n\n[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n"
 )
 
 with open(README, encoding="utf-8") as f:
