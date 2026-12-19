@@ -14,6 +14,45 @@ Second-year Computer Engineering student focused on systems, backend engineering
 - **PreMiD** — Contributed TypeScript presence integrations.
 - **Yoink** — Fixed media thumbnail handling and rendering issues.
 
+#### Pull Requests
+
+<details>
+<summary>21 pull requests · 7 merged · 10 open · 4 closed</summary>
+
+**Merged** (7)
+
+- [Kunal1819/ric-backend#1](https://github.com/Kunal1819/ric-backend/pull/1) fix: sih duplicate checks, added new routes and many more
+- [Kunal1819/ric-backend#2](https://github.com/Kunal1819/ric-backend/pull/2) implemented aavishkar registration routes and dual supabase setup
+- [SuDefRequests/PulseNet.AI#1](https://github.com/SuDefRequests/PulseNet.AI/pull/1) Improve monitor thread safety and make traffic generator configurable
+- [SuDefRequests/qnx_hack#1](https://github.com/SuDefRequests/qnx_hack/pull/1) feat(studio): AION Studio front-end with the light design system
+- [SuDefRequests/qnx_hack#3](https://github.com/SuDefRequests/qnx_hack/pull/3) Feat/studio dev
+- [elementalsouls/Claude-BugHunter#357](https://github.com/elementalsouls/Claude-BugHunter/pull/357) fix(mcp): wire --burp-url with --hackerone and drop stale V1 config
+- [krisgfx9/Wireless-Device-Battery-Monitor#235](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/235) feat(linux): add Linux build with hidraw backend and system tray
+
+**Open** (10)
+
+- [PreMiD/PreMiD#1106](https://github.com/PreMiD/PreMiD/pull/1106) fix(pd): SSRF protection, content-type whitelist, and magic-byte validation
+- [ZenYukti/recruitment#2](https://github.com/ZenYukti/recruitment/pull/2) fix(security): restrict application status changes to hiring team
+- [ZenYukti/recruitment#4](https://github.com/ZenYukti/recruitment/pull/4) fix(security): stop profile update from writing resume metadata
+- [ZenYukti/zenyukti#2](https://github.com/ZenYukti/zenyukti/pull/2) fix(build): disable source maps in production builds and drop deprecated jsconfig baseUrl
+- [ZenYukti/zenyukti#4](https://github.com/ZenYukti/zenyukti/pull/4) bug(security): add security headers on zenyukti.in
+- [ZenYukti/zenyukti-app#2](https://github.com/ZenYukti/zenyukti-app/pull/2) fix(auth): validate the redirect to land on root page on successful login
+- [nginx/nginx#2034](https://github.com/nginx/nginx/pull/2034) QUIC: avoid redundant 0-RTT key discard.
+- [nginx/nginx#2055](https://github.com/nginx/nginx/pull/2055) HTTP: allow custom error_page for 413 over HTTP/2 and HTTP/3.
+- [nginx/nginx#2127](https://github.com/nginx/nginx/pull/2127) HTTP: fixed stalled response with sendfile in threads and a subrequest.
+- [pablostanley/yoinks#45](https://github.com/pablostanley/yoinks/pull/45) fix: embed thumbnail cover art and metadata into downloaded audio files (audio only · mp3)
+
+**Closed** (4)
+
+- [elementalsouls/Claude-BugHunter#204](https://github.com/elementalsouls/Claude-BugHunter/pull/204) fix(mcp): OpenCode V2 config shape and remote Burp endpoint support
+- [elementalsouls/Claude-BugHunter#378](https://github.com/elementalsouls/Claude-BugHunter/pull/378) fix(mcp): harden harness MCP config writing in setup_harness_mcp.py
+- [elementalsouls/Claude-BugHunter#398](https://github.com/elementalsouls/Claude-BugHunter/pull/398) fix(install): keep backups outside skill loading paths
+- [flectar/mail#647](https://github.com/flectar/mail/pull/647) fix(settings): apply changes atomically so concurrent saves can't undo each other
+
+</details>
+
+[See all on GitHub](https://github.com/search?q=author%3ASuDefRequests+type%3Apr&type=pullrequests)
+
 #### Stack
 
 <p>
