@@ -2,8 +2,8 @@
 """Regenerate the pull request list in README.md.
 
 Replaces the block between the PRS markers with every PR authored by
-GITHUB_USER, grouped by merged / open / closed. Uses only the stdlib so the
-workflow needs no pip install.
+GITHUB_USER, grouped by repository. Uses only the stdlib so the workflow
+needs no pip install.
 """
 import json
 import os
@@ -34,27 +34,32 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req) as res:
     items = json.load(res)["items"]
 
-groups = {"MERGED": [], "OPEN": [], "CLOSED": []}
+repos = {}
+counts = {"MERGED": 0, "OPEN": 0, "CLOSED": 0}
 for item in items:
     merged = (item.get("pull_request") or {}).get("merged_at")
     state = "MERGED" if merged else item["state"].upper()
+    counts[state] += 1
     repo = item["repository_url"].split("/repos/")[-1]
-    groups[state].append((repo, item["number"], item["title"].strip(), item["html_url"]))
+    repos.setdefault(repo, []).append((state, item["number"], item["title"].strip(), item["html_url"]))
 
+state_order = {"MERGED": 0, "OPEN": 1, "CLOSED": 2}
 lines = []
-for key in ("MERGED", "OPEN", "CLOSED"):
-    rows = sorted(groups[key])
-    if not rows:
-        continue
-    lines.append(f"\n**{key.title()}** ({len(rows)})\n")
-    for repo, number, title, html_url in rows:
-        lines.append(f"- [{repo}#{number}]({html_url}) {title}")
+for repo in sorted(repos, key=lambda r: (-len(repos[r]), r.lower())):
+    rows = sorted(repos[repo], key=lambda x: (state_order[x[0]], -x[1]))
+    owner = repo.split("/")[0]
+    icon = f'<img src="https://github.com/{owner}.png?size=32" width="18" height="18" alt="" />'
+    lines.append(f"\n**{icon} [{repo}](https://github.com/{repo})** · {len(rows)}\n")
+    for state, number, title, html_url in rows:
+        lines.append(f"- [#{number}]({html_url}) {title} · _{state.lower()}_")
 
 total = len(items)
-summary = (f"<details>\n<summary>{total} pull requests · {len(groups['MERGED'])} merged · "
-           f"{len(groups['OPEN'])} open · {len(groups['CLOSED'])} closed</summary>\n"
-           + "\n".join(lines) + "\n\n</details>\n\n"
-           f"[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n")
+summary = (
+    f"<details>\n<summary>{total} pull requests across {len(repos)} repositories · "
+    f"{counts['MERGED']} merged · {counts['OPEN']} open · {counts['CLOSED']} closed</summary>\n"
+    + "\n".join(lines)
+    + f"\n\n</details>\n\n[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)\n"
+)
 
 with open(README, encoding="utf-8") as f:
     content = f.read()
