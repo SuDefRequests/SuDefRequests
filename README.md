@@ -10,8 +10,7 @@ Second-year Computer Engineering student focused on systems, backend engineering
 
 - **[AION](https://github.com/SuDefRequests/qnx_hack)** - turns a declarative machine description into runnable capability policies on QNX, with a timeline, causal chain, replay and counterfactual forks for recorded failures.
 - **[OpenCollect](https://github.com/SuDefRequests/OpenCollect)** - B2B marketplace and generative AI materials engine for the circular economy, connecting industrial byproduct generators with manufacturers.
-- **[KWin Overview Swipe](https://github.com/SuDefRequests/kwin-overview-swipe)** - four-finger touchpad navigation for KDE Plasma's overview.
-- **[YTMusic Synced Lyrics](https://github.com/SuDefRequests/ytmusic-synced-lyrics)** - Spotify-style synced lyrics inside YouTube Music's own Lyrics tab.
+- **[wb-daemon](https://github.com/SuDefRequests/wb-daemon)** - wireless device battery levels for Linux as a D-Bus service: CLI, tray-ready signals, and one file per device plugin.
 
 #### Open Source Contributor
 
