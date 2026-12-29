@@ -81,11 +81,7 @@ plus 10 merged PRs in private organization repos
 #### Stats
 
 <p align="center">
-  <img height="200" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
-  <img height="200" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
-</p>
-
-<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SuDefRequests&theme=github_dark" alt="profile details" />
   <img src="https://streak-stats.demolab.com?user=SuDefRequests&theme=transparent&hide_border=true" alt="streak" />
 </p>
 
