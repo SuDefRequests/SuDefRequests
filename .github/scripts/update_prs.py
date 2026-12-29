@@ -21,7 +21,8 @@ END = "<!-- PRS:END -->"
 OWNER = USER.lower()
 EXCLUDE = {"Kunal1819/ric-backend"}  # not OSS
 
-# Contributions hosted outside GitHub; pinned first in the Merged box.
+# Contributions GitHub's author: search misses, or items pinned deliberately.
+# Ordered first in their respective boxes: KWin, then Claude-BugHunter in Merged.
 EXTRA = [
     {
         "repo": "KDE/KWin",
@@ -31,6 +32,31 @@ EXTRA = [
         "number": "!10564",
         "title": "plugins/overview: Guard against null desktop heap in selectNext",
         "url": "https://invent.kde.org/plasma/kwin/-/merge_requests/10564",
+        "pin": 0,
+    },
+    {
+        "repo": "elementalsouls/Claude-BugHunter",
+        "state": "MERGED",
+        "number": "#357",
+        "title": "fix(mcp): wire --burp-url with --hackerone and drop stale V1 config",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter/pull/357",
+        "pin": 1,
+    },
+    {
+        "repo": "krisgfx9/Wireless-Device-Battery-Monitor",
+        "state": "MERGED",
+        "number": "#3959",
+        "title": "feat(linux): enable Zebronics, Keychron, Ninjutso and Rapoo devices",
+        "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/3959",
+        "pin": None,
+    },
+    {
+        "repo": "elementalsouls/Claude-BugHunter",
+        "state": "LANDED",
+        "number": "#204",
+        "title": "fix(mcp): OpenCode V2 config shape and remote Burp endpoint support (landed in 819578a, co-authored)",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter/pull/204",
+        "pin": None,
     },
 ]
 
@@ -62,17 +88,22 @@ items = api(f"/search/issues?q={query}&per_page=100")["items"]
 repos = {}
 
 
-def add(repo, state, number, title, url, icon=None, project_url=None):
+def add(repo, state, number, title, url, icon=None, project_url=None, pin=None):
     entry = repos.setdefault(repo, {"rows": [], "icon": icon, "url": project_url or f"https://github.com/{repo}"})
     if project_url:
         entry["url"] = project_url
-    entry["rows"].append((state, number, title, url))
+    if icon:
+        entry["icon"] = icon
+    entry["rows"].append((state, number, title, url, pin))
 
 
 for item in items:
     repo = item["repository_url"].split("/repos/")[-1]
     if repo in EXCLUDE or repo.split("/")[0].lower() == OWNER:
         continue  # skip own repos and non-OSS
+    number = f"#{item['number']}"
+    if any(e.get("number") == number and e["repo"] == repo for e in EXTRA):
+        continue  # EXTRA entry overrides the search result (pin / landed status)
     merged = (item.get("pull_request") or {}).get("merged_at")
     state = "MERGED" if merged else item["state"].upper()
     if state == "CLOSED" or repo in PRIVATE_ORG_REPOS:
@@ -80,7 +111,8 @@ for item in items:
     add(repo, state, f"#{item['number']}", item["title"].strip(), item["html_url"])
 
 for e in EXTRA:
-    add(e["repo"], e["state"], e["number"], e["title"], e["url"], icon=e["icon"], project_url=e.get("project_url"))
+    add(e["repo"], e["state"], e["number"], e["title"], e["url"],
+        icon=e.get("icon"), project_url=e.get("project_url"), pin=e.get("pin"))
 
 owner_types = {}
 for repo, entry in repos.items():
@@ -106,36 +138,49 @@ def table(rows_by_repo):
         icon = repos[repo]["icon"]
         img = f'<img src="{icon}" width="28" height="28" alt="" /> ' if icon else ""
         project = f"{img}<a href='{repos[repo]['url']}'><b>{repo}</b></a>"
-        for i, (state, number, title, url) in enumerate(rows):
+        for i, (state, number, title, url, pin) in enumerate(rows):
             label = f'<a href="{url}">{number}</a> {title}'
             out.append(f"<tr><td>{project if i == 0 else ''}</td><td>{label}</td></tr>")
     out += ["</tbody>", "</table>"]
     return "\n".join(out)
 
 
-merged, opened = [], []
-# KDE/KWin (EXTRA) is pinned first in Merged; real repos follow.
-extra_rows = []
-for repo in sorted(repos, key=lambda r: (-len(repos[r]["rows"]), r.lower())):
-    rows = sorted(repos[repo]["rows"], key=lambda x: (0 if x[0] == "MERGED" else 1, -int(re.sub(r"\D", "", x[1]) or 0)))
-    for state, bucket in (("MERGED", merged), ("OPEN", opened)):
+merged, landed, opened = [], [], []
+grouped = {}
+for repo in repos:
+    rows = repos[repo]["rows"]
+    for state in ("MERGED", "LANDED", "OPEN"):
         sub = [r for r in rows if r[0] == state]
         if sub:
-            if repo == "KDE/KWin" and state == "MERGED":
-                extra_rows.append((repo, sub))
-            else:
-                bucket.append((repo, sub))
-merged = extra_rows + merged
+            grouped.setdefault(state, []).append((repo, sorted(sub, key=lambda x: (x[4] is None, -int(re.sub(r"\D", "", x[1]) or 0)))))
 
-total = sum(len(e["rows"]) for e in repos.values())
+repo_order = sorted(repos, key=lambda r: (-len(repos[r]["rows"]), r.lower()))
+for state, bucket in (("MERGED", merged), ("LANDED", landed), ("OPEN", opened)):
+    numbered = [row for row in grouped.get(state, []) if any(r[4] is not None for r in row[1])]
+    rest = [row for row in grouped.get(state, []) if not any(r[4] is not None for r in row[1])]
+    rest.sort(key=lambda row: repo_order.index(row[0]))
+    numbered.sort(key=lambda row: min(r[4] for r in row[1] if r[4] is not None))
+    bucket.extend(numbered + rest)
+
+merged_count = sum(len(v) for _, v in merged)
+landed_count = sum(len(v) for _, v in landed)
+open_count = sum(len(v) for _, v in opened)
+total = merged_count + landed_count + open_count
+extra_box = (
+    "<details open>\n<summary>Landed via co-authored commit</summary>\n\n"
+    + table(landed)
+    + "\n\n</details>\n\n"
+    if landed else ""
+)
 summary = (
-    f"{total} open-source contributions · "
-    f"{sum(len(v) for _, v in merged)} merged · {sum(len(v) for _, v in opened)} open\n"
+    f"{total} open-source contributions · {merged_count} merged · "
+    f"{landed_count} landed · {open_count} open\n"
     f"plus {PRIVATE_MERGED_COUNT} merged PRs in private organization repos\n\n"
     "<details open>\n<summary>Merged</summary>\n\n"
     + table(merged)
     + "\n\n</details>\n\n"
-    "<details open>\n<summary>Open</summary>\n\n"
+    + extra_box
+    + "<details open>\n<summary>Open</summary>\n\n"
     + table(opened)
     + "\n\n</details>\n"
 )

@@ -16,7 +16,7 @@ Second-year Computer Engineering student focused on systems, backend engineering
 #### Open Source Contributor
 
 <!-- PRS:START -->
-16 open-source contributions · 7 merged · 9 open
+18 open-source contributions · 8 merged · 1 landed · 9 open
 plus 10 merged PRs in private organization repos
 
 <details open>
@@ -26,12 +26,25 @@ plus 10 merged PRs in private organization repos
 <thead><tr><th>Project</th><th>Contribution</th></tr></thead>
 <tbody>
 <tr><td><img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" alt="" /> <a href='https://invent.kde.org/plasma/kwin'><b>KDE/KWin</b></a></td><td><a href="https://invent.kde.org/plasma/kwin/-/merge_requests/10564">!10564</a> plugins/overview: Guard against null desktop heap in selectNext</td></tr>
+<tr><td><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/357">#357</a> fix(mcp): wire --burp-url with --hackerone and drop stale V1 config</td></tr>
 <tr><td><a href='https://github.com/krisgfx9/Wireless-Device-Battery-Monitor'><b>krisgfx9/Wireless-Device-Battery-Monitor</b></a></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5010">#5010</a> Linux: Enable Sony Pulse 3D headsets on Linux</td></tr>
 <tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5009">#5009</a> fix(linux): fix build (HidContainer) and enable Logitech Centurion / G321</td></tr>
+<tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/3959">#3959</a> feat(linux): enable Zebronics, Keychron, Ninjutso and Rapoo devices</td></tr>
 <tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/235">#235</a> feat(linux): add Linux build with hidraw backend and system tray</td></tr>
 <tr><td><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti/recruitment'><b>ZenYukti/recruitment</b></a></td><td><a href="https://github.com/ZenYukti/recruitment/pull/4">#4</a> fix(security): stop profile update from writing resume metadata</td></tr>
 <tr><td></td><td><a href="https://github.com/ZenYukti/recruitment/pull/2">#2</a> fix(security): restrict application status changes to hiring team</td></tr>
-<tr><td><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/357">#357</a> fix(mcp): wire --burp-url with --hackerone and drop stale V1 config</td></tr>
+</tbody>
+</table>
+
+</details>
+
+<details open>
+<summary>Landed via co-authored commit</summary>
+
+<table>
+<thead><tr><th>Project</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/204">#204</a> fix(mcp): OpenCode V2 config shape and remote Burp endpoint support (landed in 819578a, co-authored)</td></tr>
 </tbody>
 </table>
 
