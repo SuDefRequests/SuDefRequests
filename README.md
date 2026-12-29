@@ -16,7 +16,8 @@ Second-year Computer Engineering student focused on systems, backend engineering
 #### Open Source Contributor
 
 <!-- PRS:START -->
-26 open-source contributions · 17 merged · 9 open
+16 open-source contributions · 7 merged · 9 open
+plus 10 merged PRs in private organization repos
 
 <details open>
 <summary>Merged</summary>
@@ -24,23 +25,13 @@ Second-year Computer Engineering student focused on systems, backend engineering
 <table>
 <thead><tr><th>Project</th><th>Contribution</th></tr></thead>
 <tbody>
-<tr><td><img src="https://github.com/ZenYukti-Labs.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti-Labs/zenisy'><b>ZenYukti-Labs/zenisy</b></a></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/10">#10</a> fix(config): keep last valid settings on config mistakes, allow labels on closed items</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/9">#9</a> feat(commands): fix repetative commands, approve's graceful comments</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/8">#8</a> feat(stats): added the repo scope, org scope, monthly scoped tests</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/7">#7</a> feat(approve): added the command approve, sec check ups</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/6">#6</a> fix(labels): add the label correct format, disable the ability of repos to undo/override the org's rule</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/5">#5</a> feat(hardening): reuse the pre-failure state of d1, give option for org/repo/per-org ability to count contr</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/4">#4</a> feat(reliability): added the labels, backup, discord webhook and cron schedular</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/3">#3</a> feat(commands): add slash commands with role checks, review requests, and closed/merged guards</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/2">#2</a> feat(onboarding): greet first issues and PRs, celebrate merges, with per-repo and org level config feature.</td></tr>
-<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/1">#1</a> feat: webhook receiver, D1 event store and processing pipeline</td></tr>
+<tr><td><img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" alt="" /> <a href='https://invent.kde.org/plasma/kwin'><b>KDE/KWin</b></a></td><td><a href="https://invent.kde.org/plasma/kwin/-/merge_requests/10564">!10564</a> plugins/overview: Guard against null desktop heap in selectNext</td></tr>
 <tr><td><a href='https://github.com/krisgfx9/Wireless-Device-Battery-Monitor'><b>krisgfx9/Wireless-Device-Battery-Monitor</b></a></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5010">#5010</a> Linux: Enable Sony Pulse 3D headsets on Linux</td></tr>
 <tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5009">#5009</a> fix(linux): fix build (HidContainer) and enable Logitech Centurion / G321</td></tr>
 <tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/235">#235</a> feat(linux): add Linux build with hidraw backend and system tray</td></tr>
 <tr><td><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti/recruitment'><b>ZenYukti/recruitment</b></a></td><td><a href="https://github.com/ZenYukti/recruitment/pull/4">#4</a> fix(security): stop profile update from writing resume metadata</td></tr>
 <tr><td></td><td><a href="https://github.com/ZenYukti/recruitment/pull/2">#2</a> fix(security): restrict application status changes to hiring team</td></tr>
 <tr><td><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/357">#357</a> fix(mcp): wire --burp-url with --hackerone and drop stale V1 config</td></tr>
-<tr><td><img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" alt="" /> <a href='https://invent.kde.org/plasma/kwin'><b>KDE/KWin</b></a></td><td><a href="https://invent.kde.org/plasma/kwin/-/merge_requests/10564">!10564</a> plugins/overview: Guard against null desktop heap in selectNext</td></tr>
 </tbody>
 </table>
 

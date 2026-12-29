@@ -21,7 +21,7 @@ END = "<!-- PRS:END -->"
 OWNER = USER.lower()
 EXCLUDE = {"Kunal1819/ric-backend"}  # not OSS
 
-# Contributions hosted outside GitHub; linked into the same two boxes.
+# Contributions hosted outside GitHub; pinned first in the Merged box.
 EXTRA = [
     {
         "repo": "KDE/KWin",
@@ -33,6 +33,10 @@ EXTRA = [
         "url": "https://invent.kde.org/plasma/kwin/-/merge_requests/10564",
     },
 ]
+
+# Private org repos: not listed until public, counted in the summary instead.
+PRIVATE_ORG_REPOS = {"ZenYukti-Labs/zenisy"}
+PRIVATE_MERGED_COUNT = 10
 
 if not TOKEN:
     print("GITHUB_TOKEN is not set - skipping (add a PROFILE_TOKEN secret to enable).")
@@ -71,7 +75,7 @@ for item in items:
         continue  # skip own repos and non-OSS
     merged = (item.get("pull_request") or {}).get("merged_at")
     state = "MERGED" if merged else item["state"].upper()
-    if state == "CLOSED":
+    if state == "CLOSED" or repo in PRIVATE_ORG_REPOS:
         continue
     add(repo, state, f"#{item['number']}", item["title"].strip(), item["html_url"])
 
@@ -110,17 +114,24 @@ def table(rows_by_repo):
 
 
 merged, opened = [], []
+# KDE/KWin (EXTRA) is pinned first in Merged; real repos follow.
+extra_rows = []
 for repo in sorted(repos, key=lambda r: (-len(repos[r]["rows"]), r.lower())):
     rows = sorted(repos[repo]["rows"], key=lambda x: (0 if x[0] == "MERGED" else 1, -int(re.sub(r"\D", "", x[1]) or 0)))
     for state, bucket in (("MERGED", merged), ("OPEN", opened)):
         sub = [r for r in rows if r[0] == state]
         if sub:
-            bucket.append((repo, sub))
+            if repo == "KDE/KWin" and state == "MERGED":
+                extra_rows.append((repo, sub))
+            else:
+                bucket.append((repo, sub))
+merged = extra_rows + merged
 
 total = sum(len(e["rows"]) for e in repos.values())
 summary = (
     f"{total} open-source contributions · "
-    f"{sum(len(v) for _, v in merged)} merged · {sum(len(v) for _, v in opened)} open\n\n"
+    f"{sum(len(v) for _, v in merged)} merged · {sum(len(v) for _, v in opened)} open\n"
+    f"plus {PRIVATE_MERGED_COUNT} merged PRs in private organization repos\n\n"
     "<details open>\n<summary>Merged</summary>\n\n"
     + table(merged)
     + "\n\n</details>\n\n"
