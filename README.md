@@ -72,37 +72,13 @@ plus 10 merged PRs in private organization repos
 
 #### Stack
 
-**Languages** · C · C++ · Python · TypeScript · Java · Bash
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=c,cpp,python,ts,js,java,bash&theme=dark" alt="languages" />
-  </a>
-</p>
-
-**Backend & Infrastructure** · FastAPI · Express · Node.js · Linux · Git
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=fastapi,express,nodejs,linux,git&theme=dark" alt="backend and infrastructure" />
-  </a>
-</p>
-
-**Databases** · PostgreSQL · MySQL · MariaDB · SQL
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=postgres,mysql,mariadb&theme=dark" alt="databases" />
-  </a>
-</p>
-
-**Frontend** · React · TypeScript · JavaScript
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,ts,js&theme=dark" alt="frontend" />
-  </a>
-</p>
+| Category | Technologies |
+| :-- | :-- |
+| **Languages** | C · C++ · Python · TypeScript · JavaScript · Java · Bash |
+| **Backend** | FastAPI · Node.js · Express |
+| **Frontend** | React |
+| **Databases** | PostgreSQL · MySQL · MariaDB |
+| **Tooling / Infra** | Linux · Git |
 
 #### Stats
 
