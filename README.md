@@ -74,11 +74,11 @@ plus 10 merged PRs in private organization repos
 
 | Category | Technologies |
 | :-- | :-- |
-| **Languages** | C · C++ · Python · TypeScript · JavaScript · Java · Bash |
-| **Backend** | FastAPI · Node.js · Express |
-| **Frontend** | React |
-| **Databases** | PostgreSQL · MySQL · MariaDB |
-| **Tooling / Infra** | Linux · Git |
+| **Languages** | <img height="18" align="absmiddle" src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white" alt="C" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=c%2B%2B&logoColor=white" alt="C++" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white" alt="Bash" /> |
+| **Backend** | <img height="18" align="absmiddle" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" /> |
+| **Frontend** | <img height="18" align="absmiddle" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" /> |
+| **Databases** | <img height="18" align="absmiddle" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB" /> |
+| **Tooling / Infra** | <img height="18" align="absmiddle" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" /> <img height="18" align="absmiddle" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" /> |
 
 #### Stats
 
