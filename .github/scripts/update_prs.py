@@ -9,7 +9,6 @@ import html
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -63,9 +62,15 @@ EXTRA = [
     },
 ]
 
-# Private org repos: not listed until public, counted in the summary instead.
+# PRIVATE_ORG_REPOS are explicitly excluded from listings so private repo
+# names/details never appear in the public README. PRIVATE_MERGED_COUNT is
+# the number of merged PRs in those private org repos, reflected only in the
+# summary line (not as individual links) until those repos become public.
 PRIVATE_ORG_REPOS = {"zenyukti-labs/zenisy"}
 PRIVATE_MERGED_COUNT = 10
+
+# Expand the Open box by default so open PRs (including nginx) are visible.
+OPEN_DETAILS_OPEN = True
 
 if not TOKEN:
     print("GITHUB_TOKEN is not set - skipping (add a PROFILE_TOKEN secret to enable).")
@@ -75,6 +80,17 @@ if not TOKEN:
 def esc(value):
     """Escape API-provided text before inserting it into HTML."""
     return html.escape(str(value or ""), quote=True)
+
+
+def rate_limit_remaining(headers):
+    """Parse X-RateLimit-Remaining safely; None when absent or non-numeric."""
+    raw = headers.get("X-RateLimit-Remaining")
+    if raw is None:
+        return None
+    try:
+        return int(str(raw).strip())
+    except ValueError:
+        return None
 
 
 def api(path):
@@ -90,7 +106,8 @@ def api(path):
         with urllib.request.urlopen(req, timeout=20) as res:
             return json.load(res), res.headers
     except urllib.error.HTTPError as exc:
-        if exc.code in (403, 429) and int(exc.headers.get("X-RateLimit-Remaining", "1")) == 0:
+        remaining = rate_limit_remaining(exc.headers)
+        if exc.code in (403, 429) and remaining == 0:
             raise SystemExit("GitHub API rate limit reached - leaving README unchanged") from exc
         raise SystemExit(f"GitHub API error {exc.code} on {path} - leaving README unchanged") from exc
     except (urllib.error.URLError, TimeoutError) as exc:
@@ -129,6 +146,11 @@ def validated_readme():
 repos = {}
 
 
+def contribution_key(repo, number):
+    """Identity of a contribution, independent of its current state."""
+    return (repo.lower(), number.lower())
+
+
 def add(repo, state, number, title, url, icon=None, project_url=None, pin=None):
     key = repo.lower()
     entry = repos.setdefault(key, {
@@ -143,17 +165,20 @@ def add(repo, state, number, title, url, icon=None, project_url=None, pin=None):
     if icon:
         entry["icon"] = icon
     ident = number.lower()
-    if (state, ident) in entry["seen"]:
-        return
-    entry["seen"].add((state, ident))
+    if ident in entry["seen"]:
+        return  # never duplicate the same PR/MR under a different state
+    entry["seen"].add(ident)
     entry["rows"].append((state, number, title, url, pin))
 
+
+# EXTRA entries are explicit overrides: they win over search results by
+# (repo, number) regardless of state, so a status change upstream can't leave
+# a stale duplicate or lose the pinned ordering.
+extra_by_key = {contribution_key(e["repo"], e["number"]): e for e in EXTRA}
 
 for e in EXTRA:
     add(e["repo"], e["state"], e["number"], e["title"], e["url"],
         icon=e.get("icon"), project_url=e.get("project_url"), pin=e.get("pin"))
-
-extra_identifiers = {(e["repo"].lower(), e["number"].lower()) for e in EXTRA}
 
 for item in search_prs():
     repo = item["repository_url"].split("/repos/")[-1]
@@ -162,7 +187,7 @@ for item in search_prs():
     if repo.lower() in PRIVATE_ORG_REPOS:
         continue  # never expose private org repositories
     number = f"#{item['number']}"
-    if (repo.lower(), number.lower()) in extra_identifiers:
+    if contribution_key(repo, number) in extra_by_key:
         continue  # EXTRA entry overrides the search result (pin / landed status)
     merged = (item.get("pull_request") or {}).get("merged_at")
     state = "MERGED" if merged else item["state"].upper()
@@ -171,18 +196,20 @@ for item in search_prs():
     add(repo, state, number, (item.get("title") or "").strip(), item["html_url"])
 
 # Official org logo only for GitHub Organizations (not personal avatars).
+# Cache owner lookups by lowercase owner; explicit EXTRA icons are preserved.
 owner_types = {}
 for entry in repos.values():
     if entry["icon"]:
         continue
     owner = entry["repo"].split("/")[0]
-    if owner not in owner_types:
+    owner_key = owner.lower()
+    if owner_key not in owner_types:
         try:
-            owner_types[owner], _ = api(f"/users/{owner}")
-            owner_types[owner] = owner_types[owner].get("type", "User")
+            user, _ = api(f"/users/{owner}")
+            owner_types[owner_key] = user.get("type", "User")
         except SystemExit:
-            owner_types[owner] = "User"
-    if owner_types[owner] == "Organization":
+            owner_types[owner_key] = "User"
+    if owner_types[owner_key] == "Organization":
         entry["icon"] = f"https://github.com/{owner}.png?size=64"
 
 
@@ -195,7 +222,7 @@ def table(rows_by_repo):
     for key, rows in rows_by_repo:
         entry = repos[key]
         icon = entry["icon"]
-        img = f'<img src="{esc(icon)}" width="28" height="28" alt="" /> ' if icon else ""
+        img = f'<img src="{esc(icon)}" width="28" height="28" align="absmiddle" alt="" /> ' if icon else ""
         project = f"{img}<a href='{esc(entry['url'])}'><b>{esc(entry['repo'])}</b></a>"
         for i, (state, number, title, url, pin) in enumerate(rows):
             label = f'<a href="{esc(url)}">{esc(number)}</a> {esc(title)}'
@@ -242,11 +269,14 @@ parts = [
 ]
 if landed:
     parts += ["", "<details>", "<summary>Landed via co-authored commit</summary>", "", table(landed), "", "</details>"]
-parts += ["", "<details>", "<summary>Open</summary>", "", table(opened), "", "</details>"]
+open_tag = "<details open>" if OPEN_DETAILS_OPEN else "<details>"
+parts += ["", open_tag, "<summary>Open</summary>", "", table(opened), "", "</details>"]
 summary = "\n".join(parts) + "\n"
 
 content = validated_readme()
-new = re.sub(re.escape(START) + r".*?" + re.escape(END), START + "\n" + summary + END, content, flags=re.S)
+start_idx = content.index(START) + len(START)
+end_idx = content.index(END)
+new = content[:start_idx] + "\n" + summary + content[end_idx:]
 if new != content:
     with open(README, "w", encoding="utf-8") as f:
         f.write(new)
