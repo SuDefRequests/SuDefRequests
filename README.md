@@ -72,11 +72,17 @@ plus 10 merged PRs in private organization repos
 
 #### Stack
 
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=c,cpp,python,ts,js,java,bash,postgres,fastapi,react,linux,git&theme=dark" alt="stack" />
-  </a>
-</p>
+**Languages**
+
+C · C++ · Python · TypeScript · Java · Bash
+
+**Backend & Infrastructure**
+
+FastAPI · PostgreSQL · Linux · Git
+
+**Frontend**
+
+React · JavaScript
 
 #### Stats
 
