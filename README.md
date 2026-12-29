@@ -72,17 +72,37 @@ plus 10 merged PRs in private organization repos
 
 #### Stack
 
-**Languages**
+**Languages** · C · C++ · Python · TypeScript · Java · Bash
 
-C · C++ · Python · TypeScript · Java · Bash
+<p align="left">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=c,cpp,python,ts,js,java,bash&theme=dark" alt="languages" />
+  </a>
+</p>
 
-**Backend & Infrastructure**
+**Backend & Infrastructure** · FastAPI · Express · Node.js · Linux · Git
 
-FastAPI · PostgreSQL · Linux · Git
+<p align="left">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=fastapi,express,nodejs,linux,git&theme=dark" alt="backend and infrastructure" />
+  </a>
+</p>
 
-**Frontend**
+**Databases** · PostgreSQL · MySQL · MariaDB · SQL
 
-React · JavaScript
+<p align="left">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=postgres,mysql,mariadb&theme=dark" alt="databases" />
+  </a>
+</p>
+
+**Frontend** · React · TypeScript · JavaScript
+
+<p align="left">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=react,ts,js&theme=dark" alt="frontend" />
+  </a>
+</p>
 
 #### Stats
 
