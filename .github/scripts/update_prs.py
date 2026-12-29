@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate the pull request list in README.md.
+"""Regenerate the Open Source sections of README.md.
 
-Replaces the block between the PRS markers with every PR authored by
-GITHUB_USER (plus the manual EXTRA entries for contributions hosted outside
-GitHub), grouped by repository. Uses only the stdlib so the workflow needs no
-pip install.
+Replaces the block between PRS:START / PRS:END with two boxes (Open and
+Merged) of real Open Source contributions. Uses only the stdlib so the
+workflow needs no pip install.
 """
 import json
 import os
@@ -18,11 +17,11 @@ README = os.environ.get("README_PATH", "README.md")
 START = "<!-- PRS:START -->"
 END = "<!-- PRS:END -->"
 
-# Repositories left out of the list on purpose.
-EXCLUDE = {"Kunal1819/ric-backend"}
+# Only genuine Open Source: PRs authored by USER in someone else's repo.
+OWNER = USER.lower()
+EXCLUDE = {"Kunal1819/ric-backend"}  # not OSS
 
-# Contributions the GitHub search can't see (other forges). They appear in
-# the same tables and survive every regeneration.
+# Contributions hosted outside GitHub; linked into the same two boxes.
 EXTRA = [
     {
         "repo": "KDE/KWin",
@@ -68,10 +67,13 @@ def add(repo, state, number, title, url, icon=None, project_url=None):
 
 for item in items:
     repo = item["repository_url"].split("/repos/")[-1]
-    if repo in EXCLUDE:
-        continue
+    if repo in EXCLUDE or repo.split("/")[0].lower() == OWNER:
+        continue  # skip own repos and non-OSS
     merged = (item.get("pull_request") or {}).get("merged_at")
-    add(repo, "MERGED" if merged else item["state"].upper(), f"#{item['number']}", item["title"].strip(), item["html_url"])
+    state = "MERGED" if merged else item["state"].upper()
+    if state == "CLOSED":
+        continue
+    add(repo, state, f"#{item['number']}", item["title"].strip(), item["html_url"])
 
 for e in EXTRA:
     add(e["repo"], e["state"], e["number"], e["title"], e["url"], icon=e["icon"], project_url=e.get("project_url"))
@@ -89,51 +91,43 @@ for repo, entry in repos.items():
     if owner_types[owner] == "Organization":  # official org logo, not a personal avatar
         entry["icon"] = f"https://github.com/{owner}.png?size=64"
 
-state_order = {"MERGED": 0, "OPEN": 1, "CLOSED": 2}
-counts = {"MERGED": 0, "OPEN": 0, "CLOSED": 0}
-for entry in repos.values():
-    for row in entry["rows"]:
-        counts[row[0]] += 1
-
-total = sum(len(e["rows"]) for e in repos.values())
-
 
 def table(rows_by_repo):
-    out = ["| Project | Contribution |", "| :-- | :-- |"]
+    out = [
+        "<table>",
+        "<thead><tr><th>Project</th><th>Contribution</th></tr></thead>",
+        "<tbody>",
+    ]
     for repo, rows in rows_by_repo:
         icon = repos[repo]["icon"]
         img = f'<img src="{icon}" width="28" height="28" alt="" /> ' if icon else ""
-        project = f"{img}**[{repo}]({repos[repo]['url']})**"
+        project = f"{img}<a href='{repos[repo]['url']}'><b>{repo}</b></a>"
         for i, (state, number, title, url) in enumerate(rows):
-            out.append(f"| {project if i == 0 else ''} | [{number}]({url}) {title} |")
+            label = f'<a href="{url}">{number}</a> {title}'
+            out.append(f"<tr><td>{project if i == 0 else ''}</td><td>{label}</td></tr>")
+    out += ["</tbody>", "</table>"]
     return "\n".join(out)
 
 
-merged, opened, closed = [], [], []
+merged, opened = [], []
 for repo in sorted(repos, key=lambda r: (-len(repos[r]["rows"]), r.lower())):
-    rows = sorted(repos[repo]["rows"], key=lambda x: (state_order[x[0]], -int(re.sub(r"\D", "", x[1]) or 0)))
-    for state, bucket in (("MERGED", merged), ("OPEN", opened), ("CLOSED", closed)):
+    rows = sorted(repos[repo]["rows"], key=lambda x: (0 if x[0] == "MERGED" else 1, -int(re.sub(r"\D", "", x[1]) or 0)))
+    for state, bucket in (("MERGED", merged), ("OPEN", opened)):
         sub = [r for r in rows if r[0] == state]
         if sub:
             bucket.append((repo, sub))
 
-parts = [f"{total} contributions across {len(repos)} projects · "
-         f"{counts['MERGED']} merged · {counts['OPEN']} open · {counts['CLOSED']} closed"]
-
-if merged:
-    parts += ["", f"**Merged** · {counts['MERGED']}", "", table(merged)]
-if opened:
-    parts += ["", f"**Open** · {counts['OPEN']}", "", table(opened)]
-if closed:
-    parts += ["", "<details>", f"<summary>Closed · {counts['CLOSED']}</summary>", ""]
-    for repo, rows in closed:
-        for state, number, title, url in rows:
-            parts.append(f"- [{repo}{number}]({url}) {title}")
-    parts += ["", "</details>"]
-
-parts += ["", f"[See all on GitHub](https://github.com/search?q=author%3A{USER}+type%3Apr&type=pullrequests)"]
-
-summary = "\n".join(parts) + "\n"
+total = sum(len(e["rows"]) for e in repos.values())
+summary = (
+    f"{total} open-source contributions · "
+    f"{sum(len(v) for _, v in merged)} merged · {sum(len(v) for _, v in opened)} open\n\n"
+    "<details open>\n<summary>Merged</summary>\n\n"
+    + table(merged)
+    + "\n\n</details>\n\n"
+    "<details open>\n<summary>Open</summary>\n\n"
+    + table(opened)
+    + "\n\n</details>\n"
+)
 
 with open(README, encoding="utf-8") as f:
     content = f.read()
@@ -145,6 +139,6 @@ new = re.sub(re.escape(START) + r".*?" + re.escape(END), START + "\n" + summary 
 if new != content:
     with open(README, "w", encoding="utf-8") as f:
         f.write(new)
-    print(f"updated {README} with {total} contributions")
+    print(f"updated {README} with {total} open-source contributions")
 else:
     print("no changes")

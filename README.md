@@ -16,45 +16,55 @@ Second-year Computer Engineering student focused on systems, backend engineering
 #### Open Source Contributor
 
 <!-- PRS:START -->
-20 contributions across 12 projects · 6 merged · 10 open · 4 closed
+26 open-source contributions · 17 merged · 9 open
 
-**Merged** · 6
+<details open>
+<summary>Merged</summary>
 
-| Project | Contribution |
-| :-- | :-- |
-| **[elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter)** | [#357](https://github.com/elementalsouls/Claude-BugHunter/pull/357) fix(mcp): wire --burp-url with --hackerone and drop stale V1 config |
-| **[SuDefRequests/qnx_hack](https://github.com/SuDefRequests/qnx_hack)** | [#3](https://github.com/SuDefRequests/qnx_hack/pull/3) Feat/studio dev |
-|  | [#1](https://github.com/SuDefRequests/qnx_hack/pull/1) feat(studio): AION Studio front-end with the light design system |
-| <img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" alt="" /> **[KDE/KWin](https://invent.kde.org/plasma/kwin)** | [!10564](https://invent.kde.org/plasma/kwin/-/merge_requests/10564) plugins/overview: Guard against null desktop heap in selectNext |
-| **[krisgfx9/Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor)** | [#235](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/235) feat(linux): add Linux build with hidraw backend and system tray |
-| **[SuDefRequests/PulseNet.AI](https://github.com/SuDefRequests/PulseNet.AI)** | [#1](https://github.com/SuDefRequests/PulseNet.AI/pull/1) Improve monitor thread safety and make traffic generator configurable |
-
-**Open** · 10
-
-| Project | Contribution |
-| :-- | :-- |
-| <img src="https://github.com/nginx.png?size=64" width="28" height="28" alt="" /> **[nginx/nginx](https://github.com/nginx/nginx)** | [#2127](https://github.com/nginx/nginx/pull/2127) HTTP: fixed stalled response with sendfile in threads and a subrequest. |
-|  | [#2055](https://github.com/nginx/nginx/pull/2055) HTTP: allow custom error_page for 413 over HTTP/2 and HTTP/3. |
-|  | [#2034](https://github.com/nginx/nginx/pull/2034) QUIC: avoid redundant 0-RTT key discard. |
-| <img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> **[ZenYukti/recruitment](https://github.com/ZenYukti/recruitment)** | [#4](https://github.com/ZenYukti/recruitment/pull/4) fix(security): stop profile update from writing resume metadata |
-|  | [#2](https://github.com/ZenYukti/recruitment/pull/2) fix(security): restrict application status changes to hiring team |
-| <img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> **[ZenYukti/zenyukti](https://github.com/ZenYukti/zenyukti)** | [#4](https://github.com/ZenYukti/zenyukti/pull/4) bug(security): add security headers on zenyukti.in |
-|  | [#2](https://github.com/ZenYukti/zenyukti/pull/2) fix(build): disable source maps in production builds and drop deprecated jsconfig baseUrl |
-| **[pablostanley/yoinks](https://github.com/pablostanley/yoinks)** | [#45](https://github.com/pablostanley/yoinks/pull/45) fix: embed thumbnail cover art and metadata into downloaded audio files (audio only · mp3). |
-| <img src="https://github.com/PreMiD.png?size=64" width="28" height="28" alt="" /> **[PreMiD/PreMiD](https://github.com/PreMiD/PreMiD)** | [#1106](https://github.com/PreMiD/PreMiD/pull/1106) fix(pd): SSRF protection, content-type whitelist, and magic-byte validation |
-| <img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> **[ZenYukti/zenyukti-app](https://github.com/ZenYukti/zenyukti-app)** | [#2](https://github.com/ZenYukti/zenyukti-app/pull/2) fix(auth): validate the redirect to land on root page on successful login |
-
-<details>
-<summary>Closed · 4</summary>
-
-- [elementalsouls/Claude-BugHunter#398](https://github.com/elementalsouls/Claude-BugHunter/pull/398) fix(install): keep backups outside skill loading paths
-- [elementalsouls/Claude-BugHunter#378](https://github.com/elementalsouls/Claude-BugHunter/pull/378) fix(mcp): harden harness MCP config writing in setup_harness_mcp.py
-- [elementalsouls/Claude-BugHunter#204](https://github.com/elementalsouls/Claude-BugHunter/pull/204) fix(mcp): OpenCode V2 config shape and remote Burp endpoint support
-- [flectar/mail#647](https://github.com/flectar/mail/pull/647) fix(settings): apply changes atomically so concurrent saves can't undo each other
+<table>
+<thead><tr><th>Project</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td><img src="https://github.com/ZenYukti-Labs.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti-Labs/zenisy'><b>ZenYukti-Labs/zenisy</b></a></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/10">#10</a> fix(config): keep last valid settings on config mistakes, allow labels on closed items</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/9">#9</a> feat(commands): fix repetative commands, approve's graceful comments</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/8">#8</a> feat(stats): added the repo scope, org scope, monthly scoped tests</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/7">#7</a> feat(approve): added the command approve, sec check ups</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/6">#6</a> fix(labels): add the label correct format, disable the ability of repos to undo/override the org's rule</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/5">#5</a> feat(hardening): reuse the pre-failure state of d1, give option for org/repo/per-org ability to count contr</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/4">#4</a> feat(reliability): added the labels, backup, discord webhook and cron schedular</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/3">#3</a> feat(commands): add slash commands with role checks, review requests, and closed/merged guards</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/2">#2</a> feat(onboarding): greet first issues and PRs, celebrate merges, with per-repo and org level config feature.</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti-Labs/zenisy/pull/1">#1</a> feat: webhook receiver, D1 event store and processing pipeline</td></tr>
+<tr><td><a href='https://github.com/krisgfx9/Wireless-Device-Battery-Monitor'><b>krisgfx9/Wireless-Device-Battery-Monitor</b></a></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5010">#5010</a> Linux: Enable Sony Pulse 3D headsets on Linux</td></tr>
+<tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5009">#5009</a> fix(linux): fix build (HidContainer) and enable Logitech Centurion / G321</td></tr>
+<tr><td></td><td><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/235">#235</a> feat(linux): add Linux build with hidraw backend and system tray</td></tr>
+<tr><td><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti/recruitment'><b>ZenYukti/recruitment</b></a></td><td><a href="https://github.com/ZenYukti/recruitment/pull/4">#4</a> fix(security): stop profile update from writing resume metadata</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti/recruitment/pull/2">#2</a> fix(security): restrict application status changes to hiring team</td></tr>
+<tr><td><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/357">#357</a> fix(mcp): wire --burp-url with --hackerone and drop stale V1 config</td></tr>
+<tr><td><img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" alt="" /> <a href='https://invent.kde.org/plasma/kwin'><b>KDE/KWin</b></a></td><td><a href="https://invent.kde.org/plasma/kwin/-/merge_requests/10564">!10564</a> plugins/overview: Guard against null desktop heap in selectNext</td></tr>
+</tbody>
+</table>
 
 </details>
 
-[See all on GitHub](https://github.com/search?q=author%3ASuDefRequests+type%3Apr&type=pullrequests)
+<details open>
+<summary>Open</summary>
+
+<table>
+<thead><tr><th>Project</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td><img src="https://github.com/nginx.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/nginx/nginx'><b>nginx/nginx</b></a></td><td><a href="https://github.com/nginx/nginx/pull/2127">#2127</a> Copy filter: fixed stalled subrequest with sendfile in threads</td></tr>
+<tr><td></td><td><a href="https://github.com/nginx/nginx/pull/2034">#2034</a> QUIC: avoid redundant 0-RTT key discard.</td></tr>
+<tr><td><img src="https://github.com/nginx.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/nginx/nginx-tests'><b>nginx/nginx-tests</b></a></td><td><a href="https://github.com/nginx/nginx-tests/pull/243">#243</a> Tests: error_page 413 with HTTP/2 and HTTP/3</td></tr>
+<tr><td></td><td><a href="https://github.com/nginx/nginx-tests/pull/237">#237</a> Tests: added test for stalled sendfile in threads with a subrequest.</td></tr>
+<tr><td><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti/zenyukti'><b>ZenYukti/zenyukti</b></a></td><td><a href="https://github.com/ZenYukti/zenyukti/pull/4">#4</a> bug(security): add security headers on zenyukti.in</td></tr>
+<tr><td></td><td><a href="https://github.com/ZenYukti/zenyukti/pull/2">#2</a> fix(build): disable source maps in production builds and drop deprecated jsconfig baseUrl</td></tr>
+<tr><td><a href='https://github.com/pablostanley/yoinks'><b>pablostanley/yoinks</b></a></td><td><a href="https://github.com/pablostanley/yoinks/pull/45">#45</a> fix: embed thumbnail cover art and metadata into downloaded audio files (audio only · mp3).</td></tr>
+<tr><td><img src="https://github.com/PreMiD.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/PreMiD/PreMiD'><b>PreMiD/PreMiD</b></a></td><td><a href="https://github.com/PreMiD/PreMiD/pull/1106">#1106</a> fix(pd): SSRF protection, content-type whitelist, and magic-byte validation</td></tr>
+<tr><td><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" alt="" /> <a href='https://github.com/ZenYukti/zenyukti-app'><b>ZenYukti/zenyukti-app</b></a></td><td><a href="https://github.com/ZenYukti/zenyukti-app/pull/2">#2</a> fix(auth): validate the redirect to land on root page on successful login</td></tr>
+</tbody>
+</table>
+
+</details>
 <!-- PRS:END -->
 
 #### Stack
@@ -68,8 +78,12 @@ Second-year Computer Engineering student focused on systems, backend engineering
 #### Stats
 
 <p align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
+  <img height="200" src="https://github-readme-stats.vercel.app/api?username=SuDefRequests&show_icons=true&hide_title=true&hide_border=true&theme=transparent&rank_icon=github" alt="stats" />
+  <img height="200" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SuDefRequests&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="top languages" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=SuDefRequests&theme=transparent&hide_border=true" alt="streak" />
 </p>
 
 <picture>
