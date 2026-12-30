@@ -24,6 +24,7 @@ plus 10 merged PRs in private organization repos
 <table>
 <thead><tr><th align="left">Project</th><th align="left">Contribution</th></tr></thead>
 <tbody>
+<tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/nginx/nginx'><b>nginx/nginx</b></a></td><td valign="top"><a href="https://github.com/nginx/nginx/pull/2127">#2127</a> Copy filter: fixed stalled subrequest with sendfile in threads</td></tr>
 <tr><td valign="top"><img src="https://cdn.simpleicons.org/kde/1D99F3" width="28" height="28" align="absmiddle" alt="" /> <a href='https://invent.kde.org/plasma/kwin'><b>KDE/KWin</b></a></td><td valign="top"><a href="https://invent.kde.org/plasma/kwin/-/merge_requests/10564">!10564</a> plugins/overview: Guard against null desktop heap in selectNext</td></tr>
 <tr><td valign="top"><a href='https://github.com/elementalsouls/Claude-BugHunter'><b>elementalsouls/Claude-BugHunter</b></a></td><td valign="top"><a href="https://github.com/elementalsouls/Claude-BugHunter/pull/357">#357</a> fix(mcp): wire --burp-url with --hackerone and drop stale V1 config</td></tr>
 <tr><td valign="top"><a href='https://github.com/krisgfx9/Wireless-Device-Battery-Monitor'><b>krisgfx9/Wireless-Device-Battery-Monitor</b></a></td><td valign="top"><a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/5010">#5010</a> Linux: Enable Sony Pulse 3D headsets on Linux</td></tr>
@@ -55,7 +56,6 @@ plus 10 merged PRs in private organization repos
 <table>
 <thead><tr><th align="left">Project</th><th align="left">Contribution</th></tr></thead>
 <tbody>
-<tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/nginx/nginx'><b>nginx/nginx</b></a></td><td valign="top"><a href="https://github.com/nginx/nginx/pull/2127">#2127</a> Copy filter: fixed stalled subrequest with sendfile in threads</td></tr>
 <tr><td valign="top"></td><td valign="top"><a href="https://github.com/nginx/nginx/pull/2034">#2034</a> QUIC: avoid redundant 0-RTT key discard.</td></tr>
 <tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/nginx/nginx-tests'><b>nginx/nginx-tests</b></a></td><td valign="top"><a href="https://github.com/nginx/nginx-tests/pull/243">#243</a> Tests: error_page 413 with HTTP/2 and HTTP/3</td></tr>
 <tr><td valign="top"></td><td valign="top"><a href="https://github.com/nginx/nginx-tests/pull/237">#237</a> Tests: added test for stalled sendfile in threads with a subrequest.</td></tr>
