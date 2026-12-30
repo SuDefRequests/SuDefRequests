@@ -56,7 +56,7 @@ plus 10 merged PRs in private organization repos
 <table>
 <thead><tr><th align="left">Project</th><th align="left">Contribution</th></tr></thead>
 <tbody>
-<tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /><a href="https://github.com/nginx/nginx/pull/2034">#2034</a> QUIC: avoid redundant 0-RTT key discard.</td></tr>
+<tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/nginx/nginx'><b>nginx/nginx</b></a></td><td valign="top"><a href="https://github.com/nginx/nginx/pull/2034">#2034</a> QUIC: avoid redundant 0-RTT key discard.</td></tr>
 <tr><td valign="top"><img src="https://github.com/nginx.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/nginx/nginx-tests'><b>nginx/nginx-tests</b></a></td><td valign="top"><a href="https://github.com/nginx/nginx-tests/pull/243">#243</a> Tests: error_page 413 with HTTP/2 and HTTP/3</td></tr>
 <tr><td valign="top"></td><td valign="top"><a href="https://github.com/nginx/nginx-tests/pull/237">#237</a> Tests: added test for stalled sendfile in threads with a subrequest.</td></tr>
 <tr><td valign="top"><img src="https://github.com/ZenYukti.png?size=64" width="28" height="28" align="absmiddle" alt="" /> <a href='https://github.com/ZenYukti/zenyukti'><b>ZenYukti/zenyukti</b></a></td><td valign="top"><a href="https://github.com/ZenYukti/zenyukti/pull/4">#4</a> bug(security): add security headers on zenyukti.in</td></tr>
